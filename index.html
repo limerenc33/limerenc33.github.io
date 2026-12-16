@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zp wang — Personal Homepage</title>
+  <meta name="description" content="zp wang 的个人主页 — 软件工程、Web 开发与 AI 应用探索。" />
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="zp wang — Personal Homepage" />
+  <meta property="og:description" content="软件工程背景，专注构建简洁实用的 Web 与 AI 工具。" />
+  <meta property="og:url" content="https://limerenc33.github.io/" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141416'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='system-ui, -apple-system, sans-serif' font-size='28' font-weight='600' letter-spacing='-1'%3Ezw%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter + JetBrains Mono + Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="回到顶部">
+        <span class="brand-mark" id="brandMark">zw</span>
+        <span class="brand-name" id="brandName">zp wang</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#about" class="nav-link" data-section="about">关于</a>
+        <a href="#projects" class="nav-link" data-section="projects">项目</a>
+        <a href="#experience" class="nav-link" data-section="experience">技能与经历</a>
+        <a href="#writing" class="nav-link" data-section="writing">文章</a>
+        <a href="#contact" class="nav-link" data-section="contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="切换明暗主题"
+          title="切换明暗主题"
+        >
+          <!-- Sun Icon -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="打开菜单"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">关于</a>
+        <a href="#projects" class="mobile-nav-link">项目</a>
+        <a href="#experience" class="mobile-nav-link">技能与经历</a>
+        <a href="#writing" class="mobile-nav-link">文章</a>
+        <a href="#contact" class="mobile-nav-link">联系</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero & About Section -->
+    <section class="section hero-section" id="about">
+      <div class="container">
+        <div class="hero-top reveal">
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Xi'an, China · Open to Connect</span>
+          </div>
+        </div>
+
+        <div class="hero-main reveal">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="heroTitle">
+              你好，我是 <span class="hero-name">zp wang</span>
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle"></p>
+            <p class="hero-bio" id="heroBio"></p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                浏览项目
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <a href="https://github.com/limerenc33" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroGithubBtn">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-avatar-wrap">
+            <div class="avatar-frame">
+              <img
+                id="heroAvatar"
+                src="https://avatars.githubusercontent.com/u/57346508?v=4"
+                alt="zp wang 头像"
+                width="136"
+                height="136"
+                loading="eager"
+              />
+              <span class="avatar-fallback" id="avatarFallback" aria-hidden="true">ZW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial About Highlights -->
+        <div class="about-grid reveal" id="aboutHighlights"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">01 / PROJECTS</span>
+            <h2 class="section-title">精选项目</h2>
+          </div>
+          <div class="filter-bar" id="projectFilters" role="tablist" aria-label="项目分类筛选"></div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills & Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">02 / SKILLS &amp; JOURNEY</span>
+            <h2 class="section-title">技能栈与经历</h2>
+          </div>
+        </div>
+
+        <!-- Skills Matrix -->
+        <div class="skills-block reveal" id="skillsContainer"></div>
+
+        <!-- Experience Timeline -->
+        <div class="timeline-wrap reveal">
+          <h3 class="subsection-title">学习与实践时间线</h3>
+          <div class="timeline" id="timelineContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing / Blog Section -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">03 / WRITING</span>
+            <h2 class="section-title">文章与随笔</h2>
+          </div>
+          <p class="section-caption">记录工程实践、工具设计与技术思考</p>
+        </div>
+
+        <div class="articles-list reveal" id="articlesList"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="section-index">04 / CONTACT</span>
+            <h2 class="contact-title" id="contactTitle">保持联系</h2>
+            <p class="contact-desc" id="contactDesc"></p>
+          </div>
+
+          <div class="contact-actions" id="contactLinks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footerCopy"></p>
+      <a href="#top" class="back-to-top" aria-label="返回顶部">
+        回到顶部 ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="mono" id="modalDate"></span>
+          <span class="meta-sep">·</span>
+          <span id="modalReadTime"></span>
+          <span class="meta-sep">·</span>
+          <span class="modal-tag" id="modalTag"></span>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modalCloseBtn" aria-label="关闭文章阅读窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <article class="modal-body">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-content" id="modalContent"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

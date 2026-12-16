@@ -1,0 +1,442 @@
+(function () {
+  "use strict";
+
+  const data = window.SITE_DATA;
+  if (!data) return;
+
+  // ---------- Helper: safe text creation ----------
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // ---------- Render Profile & About ----------
+  function renderProfile() {
+    const p = data.profile;
+    document.title = `${p.name} — Personal Homepage`;
+
+    const brandMark = document.getElementById("brandMark");
+    const brandName = document.getElementById("brandName");
+    const statusText = document.getElementById("statusText");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const heroBio = document.getElementById("heroBio");
+    const heroGithubBtn = document.getElementById("heroGithubBtn");
+    const heroAvatar = document.getElementById("heroAvatar");
+    const avatarFallback = document.getElementById("avatarFallback");
+    const aboutHighlights = document.getElementById("aboutHighlights");
+
+    if (brandMark) brandMark.textContent = p.monogram;
+    if (brandName) brandName.textContent = p.name;
+    if (statusText) statusText.textContent = p.status;
+    if (heroTitle) {
+      heroTitle.innerHTML = `你好，我是 <span class="hero-name">${escapeHtml(p.name)}</span>`;
+    }
+    if (heroSubtitle) heroSubtitle.textContent = p.subtitle;
+    if (heroBio) heroBio.textContent = p.bio;
+    if (heroGithubBtn) heroGithubBtn.href = p.githubUrl;
+    if (avatarFallback) avatarFallback.textContent = p.monogram.toUpperCase();
+
+    if (heroAvatar) {
+      heroAvatar.src = p.avatar;
+      heroAvatar.alt = `${p.name} 头像`;
+      heroAvatar.addEventListener("error", () => {
+        heroAvatar.style.display = "none";
+      });
+    }
+
+    if (aboutHighlights && Array.isArray(p.highlights)) {
+      aboutHighlights.innerHTML = p.highlights
+        .map(
+          (item) => `
+          <div class="about-card">
+            <span class="about-label">${escapeHtml(item.label)}</span>
+            <h3 class="about-title">${escapeHtml(item.title)}</h3>
+            <p class="about-desc">${escapeHtml(item.description)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  // ---------- Render Projects & Category Filter ----------
+  let activeCategory = "全部";
+
+  function renderProjectFilters() {
+    const container = document.getElementById("projectFilters");
+    if (!container) return;
+
+    const categories = ["全部", ...new Set(data.projects.map((p) => p.category))];
+    container.innerHTML = categories
+      .map(
+        (cat) => `
+        <button
+          type="button"
+          class="filter-btn ${cat === activeCategory ? "active" : ""}"
+          role="tab"
+          aria-selected="${cat === activeCategory}"
+          data-category="${escapeHtml(cat)}"
+        >
+          ${escapeHtml(cat)}
+        </button>
+      `
+      )
+      .join("");
+
+    container.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        renderProjectFilters();
+        renderProjects();
+      });
+    });
+  }
+
+  function renderProjects() {
+    const grid = document.getElementById("projectsGrid");
+    if (!grid) return;
+
+    const filtered =
+      activeCategory === "全部"
+        ? data.projects
+        : data.projects.filter((p) => p.category === activeCategory);
+
+    grid.innerHTML = filtered
+      .map((project, idx) => {
+        const indexStr = String(idx + 1).padStart(2, "0");
+        const tagsHtml = project.tags
+          .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+          .join("");
+
+        const links = [];
+        if (project.demoUrl) {
+          links.push(
+            `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="text-link">在线体验 ↗</a>`
+          );
+        }
+        if (project.repoUrl) {
+          links.push(
+            `<a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-link ${project.demoUrl ? "muted" : ""}">GitHub 源码 ↗</a>`
+          );
+        }
+
+        return `
+          <article class="project-card">
+            <div>
+              <div class="project-meta">
+                <span>${indexStr} · ${escapeHtml(project.year)}</span>
+                <span class="project-category">${escapeHtml(project.category)}</span>
+              </div>
+              <h3 class="project-title">${escapeHtml(project.title)}</h3>
+              <p class="project-desc">${escapeHtml(project.description)}</p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">${tagsHtml}</div>
+              <div class="project-links">${links.join("")}</div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ---------- Render Skills & Timeline ----------
+  function renderSkillsAndTimeline() {
+    const skillsEl = document.getElementById("skillsContainer");
+    if (skillsEl && Array.isArray(data.skills)) {
+      skillsEl.innerHTML = data.skills
+        .map(
+          (group) => `
+          <div class="skill-row">
+            <div class="skill-group-name">${escapeHtml(group.group)}</div>
+            <div class="skill-pills">
+              ${group.items.map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const timelineEl = document.getElementById("timelineContainer");
+    if (timelineEl && Array.isArray(data.timeline)) {
+      timelineEl.innerHTML = data.timeline
+        .map(
+          (item) => `
+          <div class="timeline-item">
+            <div class="timeline-period">${escapeHtml(item.period)}</div>
+            <div>
+              <h4 class="timeline-role">${escapeHtml(item.role)}</h4>
+              <span class="timeline-org">${escapeHtml(item.org)}</span>
+              <p class="timeline-desc">${escapeHtml(item.description)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  // ---------- Render Articles & Reader Modal ----------
+  const modal = document.getElementById("articleModal");
+  const modalDate = document.getElementById("modalDate");
+  const modalReadTime = document.getElementById("modalReadTime");
+  const modalTag = document.getElementById("modalTag");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalContent = document.getElementById("modalContent");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  let lastFocusedEl = null;
+
+  function openArticle(article) {
+    if (!modal || !article) return;
+    lastFocusedEl = document.activeElement;
+
+    modalDate.textContent = article.date;
+    modalReadTime.textContent = article.readTime;
+    modalTag.textContent = article.tag;
+    modalTitle.textContent = article.title;
+    modalContent.innerHTML = article.content
+      .map((para) => `<p>${escapeHtml(para)}</p>`)
+      .join("");
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+      modal.classList.add("open");
+      modalCloseBtn && modalCloseBtn.focus();
+    });
+  }
+
+  function closeArticle() {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    setTimeout(() => {
+      modal.hidden = true;
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }, 220);
+  }
+
+  function renderArticles() {
+    const list = document.getElementById("articlesList");
+    if (!list || !Array.isArray(data.articles)) return;
+
+    list.innerHTML = data.articles
+      .map(
+        (article) => `
+        <button type="button" class="article-row" data-article-id="${escapeHtml(article.id)}">
+          <span class="article-date">${escapeHtml(article.date)}</span>
+          <div>
+            <h3 class="article-title">${escapeHtml(article.title)}</h3>
+            <p class="article-summary">${escapeHtml(article.summary)}</p>
+          </div>
+          <div class="article-right">
+            <span class="article-tag">${escapeHtml(article.tag)}</span>
+            <span class="article-arrow">阅读全文 →</span>
+          </div>
+        </button>
+      `
+      )
+      .join("");
+
+    list.querySelectorAll(".article-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        const found = data.articles.find((a) => a.id === row.dataset.articleId);
+        if (found) openArticle(found);
+      });
+    });
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeArticle);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeArticle();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeArticle();
+    });
+  }
+
+  // ---------- Render Contact & Footer ----------
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add("show"));
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => {
+        toast.hidden = true;
+      }, 220);
+    }, 2200);
+  }
+
+  function renderContactAndFooter() {
+    const titleEl = document.getElementById("contactTitle");
+    const descEl = document.getElementById("contactDesc");
+    const linksEl = document.getElementById("contactLinks");
+    const footerCopy = document.getElementById("footerCopy");
+
+    if (titleEl) titleEl.textContent = data.contact.title;
+    if (descEl) descEl.textContent = data.contact.description;
+
+    if (linksEl && Array.isArray(data.contact.links)) {
+      linksEl.innerHTML = data.contact.links
+        .map((item, idx) => {
+          if (item.type === "copy") {
+            return `
+              <button type="button" class="contact-item" data-copy-idx="${idx}">
+                <span class="contact-item-label">${escapeHtml(item.label)}</span>
+                <span class="contact-item-value">${escapeHtml(item.value)}</span>
+              </button>
+            `;
+          }
+          return `
+            <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-item-label">${escapeHtml(item.label)}</span>
+              <span class="contact-item-value">${escapeHtml(item.value)} ↗</span>
+            </a>
+          `;
+        })
+        .join("");
+
+      linksEl.querySelectorAll("[data-copy-idx]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = data.contact.links[Number(btn.dataset.copyIdx)];
+          if (!item || !item.copyText) return;
+          try {
+            await navigator.clipboard.writeText(item.copyText);
+            showToast(`已复制：${item.copyText}`);
+          } catch (err) {
+            showToast(`地址：${item.copyText}`);
+          }
+        });
+      });
+    }
+
+    if (footerCopy) {
+      const year = new Date().getFullYear();
+      footerCopy.textContent = `© ${year} ${data.profile.name} · ${data.footer.note}`;
+    }
+  }
+
+  // ---------- Theme Toggle ----------
+  function initTheme() {
+    const toggle = document.getElementById("themeToggle");
+    if (!toggle) return;
+
+    toggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+    });
+  }
+
+  // ---------- Mobile Menu ----------
+  function initMobileMenu() {
+    const btn = document.getElementById("mobileMenuBtn");
+    const nav = document.getElementById("mobileNav");
+    if (!btn || !nav) return;
+
+    btn.addEventListener("click", () => {
+      const isHidden = nav.hidden;
+      nav.hidden = !isHidden;
+      btn.setAttribute("aria-expanded", String(isHidden));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // ---------- Scroll Effects & Active Nav ----------
+  function initScrollEffects() {
+    const header = document.getElementById("siteHeader");
+    const progress = document.getElementById("scrollProgress");
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks
+      .map((l) => document.getElementById(l.dataset.section))
+      .filter(Boolean);
+
+    function onScroll() {
+      const scrollY = window.scrollY;
+      if (header) header.classList.toggle("scrolled", scrollY > 12);
+
+      if (progress) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+        progress.style.width = `${pct}%`;
+      }
+
+      const marker = scrollY + 140;
+      let currentId = sections[0] ? sections[0].id : "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.section === currentId);
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ---------- Reveal Observer ----------
+  function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    els.forEach((el) => observer.observe(el));
+  }
+
+  // ---------- Init ----------
+  renderProfile();
+  renderProjectFilters();
+  renderProjects();
+  renderSkillsAndTimeline();
+  renderArticles();
+  renderContactAndFooter();
+  initTheme();
+  initMobileMenu();
+  initScrollEffects();
+  initReveal();
+})();
