@@ -4,7 +4,6 @@
   const data = window.SITE_DATA;
   if (!data) return;
 
-  // ---------- Helper: safe text creation ----------
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -14,10 +13,77 @@
       .replace(/'/g, "&#39;");
   }
 
+  // ---------- Modal Controller (shared by Projects & Publications) ----------
+  const modal = document.getElementById("detailModal");
+  const modalMetaLeft = document.getElementById("modalMetaLeft");
+  const modalMetaTag = document.getElementById("modalMetaTag");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalMetrics = document.getElementById("modalMetrics");
+  const modalContent = document.getElementById("modalContent");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  let lastFocusedEl = null;
+
+  function openDetailModal(payload) {
+    if (!modal || !payload) return;
+    lastFocusedEl = document.activeElement;
+
+    modalMetaLeft.textContent = payload.metaLeft || "";
+    modalMetaTag.textContent = payload.metaTag || "";
+    modalTitle.textContent = payload.title || "";
+
+    modalMetrics.innerHTML = (payload.metrics || [])
+      .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
+      .join("");
+
+    modalContent.innerHTML = (payload.details || [])
+      .map(
+        (sec) => `
+        <div class="modal-section">
+          <h3 class="modal-section-heading">${escapeHtml(sec.heading)}</h3>
+          <p class="modal-section-text">${escapeHtml(sec.text)}</p>
+        </div>
+      `
+      )
+      .join("");
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+      modal.classList.add("open");
+      modalCloseBtn && modalCloseBtn.focus();
+    });
+  }
+
+  function closeDetailModal() {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    setTimeout(() => {
+      modal.hidden = true;
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }, 220);
+  }
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeDetailModal);
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeDetailModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDetailModal();
+  });
+
   // ---------- Render Profile & About ----------
   function renderProfile() {
     const p = data.profile;
-    document.title = `${p.name} — Personal Homepage`;
+    document.title = `${p.name} · 多模态算法工程师 | 个人主页`;
 
     const brandMark = document.getElementById("brandMark");
     const brandName = document.getElementById("brandName");
@@ -25,28 +91,29 @@
     const heroTitle = document.getElementById("heroTitle");
     const heroSubtitle = document.getElementById("heroSubtitle");
     const heroBio = document.getElementById("heroBio");
-    const heroGithubBtn = document.getElementById("heroGithubBtn");
-    const heroAvatar = document.getElementById("heroAvatar");
-    const avatarFallback = document.getElementById("avatarFallback");
+    const heroStats = document.getElementById("heroStats");
     const aboutHighlights = document.getElementById("aboutHighlights");
 
     if (brandMark) brandMark.textContent = p.monogram;
     if (brandName) brandName.textContent = p.name;
     if (statusText) statusText.textContent = p.status;
     if (heroTitle) {
-      heroTitle.innerHTML = `你好，我是 <span class="hero-name">${escapeHtml(p.name)}</span>`;
+      heroTitle.innerHTML = `${escapeHtml(p.name)}<span class="hero-en-name">${escapeHtml(p.enName)}</span>`;
     }
     if (heroSubtitle) heroSubtitle.textContent = p.subtitle;
     if (heroBio) heroBio.textContent = p.bio;
-    if (heroGithubBtn) heroGithubBtn.href = p.githubUrl;
-    if (avatarFallback) avatarFallback.textContent = p.monogram.toUpperCase();
 
-    if (heroAvatar) {
-      heroAvatar.src = p.avatar;
-      heroAvatar.alt = `${p.name} 头像`;
-      heroAvatar.addEventListener("error", () => {
-        heroAvatar.style.display = "none";
-      });
+    if (heroStats && Array.isArray(p.stats)) {
+      heroStats.innerHTML = p.stats
+        .map(
+          (s) => `
+          <div class="stat-cell">
+            <span class="stat-value">${escapeHtml(s.value)}</span>
+            <span class="stat-label">${escapeHtml(s.label)}</span>
+          </div>
+        `
+        )
+        .join("");
     }
 
     if (aboutHighlights && Array.isArray(p.highlights)) {
@@ -109,60 +176,54 @@
     grid.innerHTML = filtered
       .map((project, idx) => {
         const indexStr = String(idx + 1).padStart(2, "0");
-        const tagsHtml = project.tags
+        const metricsHtml = (project.metrics || [])
+          .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
+          .join("");
+        const tagsHtml = (project.tags || [])
           .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
           .join("");
-
-        const links = [];
-        if (project.demoUrl) {
-          links.push(
-            `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="text-link">在线体验 ↗</a>`
-          );
-        }
-        if (project.repoUrl) {
-          links.push(
-            `<a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-link ${project.demoUrl ? "muted" : ""}">GitHub 源码 ↗</a>`
-          );
-        }
 
         return `
           <article class="project-card">
             <div>
               <div class="project-meta">
-                <span>${indexStr} · ${escapeHtml(project.year)}</span>
+                <span class="project-org">${indexStr} · ${escapeHtml(project.org)}</span>
                 <span class="project-category">${escapeHtml(project.category)}</span>
               </div>
               <h3 class="project-title">${escapeHtml(project.title)}</h3>
-              <p class="project-desc">${escapeHtml(project.description)}</p>
+              <p class="project-desc">${escapeHtml(project.summary)}</p>
+              <div class="metric-list">${metricsHtml}</div>
             </div>
             <div class="project-footer">
               <div class="tag-list">${tagsHtml}</div>
-              <div class="project-links">${links.join("")}</div>
+              <div class="project-links">
+                <button type="button" class="detail-btn" data-project-id="${escapeHtml(project.id)}">
+                  查看技术细节与指标 <span>→</span>
+                </button>
+              </div>
             </div>
           </article>
         `;
       })
       .join("");
+
+    grid.querySelectorAll("[data-project-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const project = data.projects.find((p) => p.id === btn.dataset.projectId);
+        if (!project) return;
+        openDetailModal({
+          metaLeft: project.org,
+          metaTag: project.category,
+          title: project.title,
+          metrics: project.metrics,
+          details: project.details
+        });
+      });
+    });
   }
 
-  // ---------- Render Skills & Timeline ----------
-  function renderSkillsAndTimeline() {
-    const skillsEl = document.getElementById("skillsContainer");
-    if (skillsEl && Array.isArray(data.skills)) {
-      skillsEl.innerHTML = data.skills
-        .map(
-          (group) => `
-          <div class="skill-row">
-            <div class="skill-group-name">${escapeHtml(group.group)}</div>
-            <div class="skill-pills">
-              ${group.items.map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join("")}
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
+  // ---------- Render Timeline & Skills ----------
+  function renderTimelineAndSkills() {
     const timelineEl = document.getElementById("timelineContainer");
     if (timelineEl && Array.isArray(data.timeline)) {
       timelineEl.innerHTML = data.timeline
@@ -180,92 +241,75 @@
         )
         .join("");
     }
-  }
 
-  // ---------- Render Articles & Reader Modal ----------
-  const modal = document.getElementById("articleModal");
-  const modalDate = document.getElementById("modalDate");
-  const modalReadTime = document.getElementById("modalReadTime");
-  const modalTag = document.getElementById("modalTag");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalContent = document.getElementById("modalContent");
-  const modalCloseBtn = document.getElementById("modalCloseBtn");
-  let lastFocusedEl = null;
-
-  function openArticle(article) {
-    if (!modal || !article) return;
-    lastFocusedEl = document.activeElement;
-
-    modalDate.textContent = article.date;
-    modalReadTime.textContent = article.readTime;
-    modalTag.textContent = article.tag;
-    modalTitle.textContent = article.title;
-    modalContent.innerHTML = article.content
-      .map((para) => `<p>${escapeHtml(para)}</p>`)
-      .join("");
-
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    requestAnimationFrame(() => {
-      modal.classList.add("open");
-      modalCloseBtn && modalCloseBtn.focus();
-    });
-  }
-
-  function closeArticle() {
-    if (!modal || modal.hidden) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-
-    setTimeout(() => {
-      modal.hidden = true;
-      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-        lastFocusedEl.focus();
-      }
-    }, 220);
-  }
-
-  function renderArticles() {
-    const list = document.getElementById("articlesList");
-    if (!list || !Array.isArray(data.articles)) return;
-
-    list.innerHTML = data.articles
-      .map(
-        (article) => `
-        <button type="button" class="article-row" data-article-id="${escapeHtml(article.id)}">
-          <span class="article-date">${escapeHtml(article.date)}</span>
-          <div>
-            <h3 class="article-title">${escapeHtml(article.title)}</h3>
-            <p class="article-summary">${escapeHtml(article.summary)}</p>
+    const skillsEl = document.getElementById("skillsContainer");
+    if (skillsEl && Array.isArray(data.skills)) {
+      skillsEl.innerHTML = data.skills
+        .map(
+          (group) => `
+          <div class="skill-row">
+            <div class="skill-group-name">${escapeHtml(group.group)}</div>
+            <div class="skill-pills">
+              ${group.items.map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join("")}
+            </div>
           </div>
-          <div class="article-right">
-            <span class="article-tag">${escapeHtml(article.tag)}</span>
-            <span class="article-arrow">阅读全文 →</span>
-          </div>
-        </button>
-      `
-      )
-      .join("");
+        `
+        )
+        .join("");
+    }
+  }
 
-    list.querySelectorAll(".article-row").forEach((row) => {
-      row.addEventListener("click", () => {
-        const found = data.articles.find((a) => a.id === row.dataset.articleId);
-        if (found) openArticle(found);
-      });
-    });
+  // ---------- Render Publications & Honors ----------
+  function renderPublicationsAndHonors() {
+    const list = document.getElementById("publicationsList");
+    if (list && Array.isArray(data.publications)) {
+      list.innerHTML = data.publications
+        .map(
+          (pub) => `
+          <button type="button" class="article-row" data-pub-id="${escapeHtml(pub.id)}">
+            <span class="article-date">${escapeHtml(pub.year)}</span>
+            <div>
+              <div class="article-venue">${escapeHtml(pub.venue)}</div>
+              <h3 class="article-title">${escapeHtml(pub.title)}</h3>
+              <p class="article-summary">${escapeHtml(pub.summary)}</p>
+            </div>
+            <div class="article-right">
+              <span class="article-tag">${escapeHtml(pub.badge)}</span>
+              <span class="article-arrow">查看要点 →</span>
+            </div>
+          </button>
+        `
+        )
+        .join("");
 
-    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeArticle);
-    if (modal) {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeArticle();
+      list.querySelectorAll("[data-pub-id]").forEach((row) => {
+        row.addEventListener("click", () => {
+          const pub = data.publications.find((p) => p.id === row.dataset.pubId);
+          if (!pub) return;
+          openDetailModal({
+            metaLeft: pub.venue,
+            metaTag: pub.badge,
+            title: pub.title,
+            metrics: pub.metrics,
+            details: pub.details
+          });
+        });
       });
     }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeArticle();
-    });
+
+    const honorsEl = document.getElementById("honorsGrid");
+    if (honorsEl && Array.isArray(data.honors)) {
+      honorsEl.innerHTML = data.honors
+        .map(
+          (h) => `
+          <div class="honor-card">
+            <span class="honor-cat">${escapeHtml(h.category)}</span>
+            <span class="honor-title">${escapeHtml(h.title)}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
   }
 
   // ---------- Render Contact & Footer ----------
@@ -306,8 +350,10 @@
               </button>
             `;
           }
+          const isExternal = /^https?:\/\//i.test(item.href);
+          const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
           return `
-            <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <a href="${escapeHtml(item.href)}"${attrs} class="contact-item">
               <span class="contact-item-label">${escapeHtml(item.label)}</span>
               <span class="contact-item-value">${escapeHtml(item.value)} ↗</span>
             </a>
@@ -323,7 +369,7 @@
             await navigator.clipboard.writeText(item.copyText);
             showToast(`已复制：${item.copyText}`);
           } catch (err) {
-            showToast(`地址：${item.copyText}`);
+            showToast(item.copyText);
           }
         });
       });
@@ -390,10 +436,16 @@
       }
 
       const marker = scrollY + 140;
+      const atBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24;
       let currentId = sections[0] ? sections[0].id : "";
-      for (const sec of sections) {
-        if (sec.offsetTop <= marker) {
-          currentId = sec.id;
+      if (atBottom && sections.length > 0) {
+        currentId = sections[sections.length - 1].id;
+      } else {
+        for (const sec of sections) {
+          if (sec.offsetTop <= marker) {
+            currentId = sec.id;
+          }
         }
       }
       navLinks.forEach((link) => {
@@ -432,8 +484,8 @@
   renderProfile();
   renderProjectFilters();
   renderProjects();
-  renderSkillsAndTimeline();
-  renderArticles();
+  renderTimelineAndSkills();
+  renderPublicationsAndHonors();
   renderContactAndFooter();
   initTheme();
   initMobileMenu();

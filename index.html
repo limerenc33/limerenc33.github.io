@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zp wang — Personal Homepage</title>
-  <meta name="description" content="zp wang 的个人主页 — 软件工程、Web 开发与 AI 应用探索。" />
+  <title>王志鹏 · 多模态算法工程师 | 个人主页</title>
+  <meta name="description" content="王志鹏（Zhipeng Wang）的个人主页 — 滴滴 AIoT 多模态算法工程师，西安交通大学硕士，NeurIPS 2026 第一作者，专注多模态大模型、视觉基础模型预训练与工业异常检测。" />
   <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="zp wang — Personal Homepage" />
-  <meta property="og:description" content="软件工程背景，专注构建简洁实用的 Web 与 AI 工具。" />
+  <meta property="og:title" content="王志鹏 · 多模态算法工程师" />
+  <meta property="og:description" content="滴滴 AIoT 多模态算法（In-Cabin Vision）· 西安交通大学硕士 · NeurIPS 2026 一作" />
   <meta property="og:url" content="https://limerenc33.github.io/" />
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141416'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='system-ui, -apple-system, sans-serif' font-size='28' font-weight='600' letter-spacing='-1'%3Ezw%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141416'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='system-ui, -apple-system, sans-serif' font-size='26' font-weight='600' letter-spacing='-1'%3EZW%3C/text%3E%3C/svg%3E" />
 
   <!-- Fonts: Inter + JetBrains Mono + Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,15 +44,15 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="回到顶部">
-        <span class="brand-mark" id="brandMark">zw</span>
-        <span class="brand-name" id="brandName">zp wang</span>
+        <span class="brand-mark" id="brandMark">ZW</span>
+        <span class="brand-name" id="brandName">王志鹏</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a href="#about" class="nav-link" data-section="about">关于</a>
-        <a href="#projects" class="nav-link" data-section="projects">项目</a>
-        <a href="#experience" class="nav-link" data-section="experience">技能与经历</a>
-        <a href="#writing" class="nav-link" data-section="writing">文章</a>
+        <a href="#projects" class="nav-link" data-section="projects">项目经历</a>
+        <a href="#experience" class="nav-link" data-section="experience">背景与能力</a>
+        <a href="#publications" class="nav-link" data-section="publications">学术与荣誉</a>
         <a href="#contact" class="nav-link" data-section="contact">联系</a>
       </nav>
 
@@ -64,12 +64,10 @@
           aria-label="切换明暗主题"
           title="切换明暗主题"
         >
-          <!-- Sun Icon -->
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon Icon -->
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -96,9 +94,9 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
       <div class="container mobile-nav-inner">
         <a href="#about" class="mobile-nav-link">关于</a>
-        <a href="#projects" class="mobile-nav-link">项目</a>
-        <a href="#experience" class="mobile-nav-link">技能与经历</a>
-        <a href="#writing" class="mobile-nav-link">文章</a>
+        <a href="#projects" class="mobile-nav-link">项目经历</a>
+        <a href="#experience" class="mobile-nav-link">背景与能力</a>
+        <a href="#publications" class="mobile-nav-link">学术与荣誉</a>
         <a href="#contact" class="mobile-nav-link">联系</a>
       </div>
     </nav>
@@ -109,51 +107,37 @@
     <section class="section hero-section" id="about">
       <div class="container">
         <div class="hero-top reveal">
-          <div class="status-pill" id="statusPill">
+          <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="statusText">Xi'an, China · Open to Connect</span>
+            <span id="statusText"></span>
           </div>
         </div>
 
         <div class="hero-main reveal">
           <div class="hero-copy">
-            <h1 class="hero-title" id="heroTitle">
-              你好，我是 <span class="hero-name">zp wang</span>
-            </h1>
+            <h1 class="hero-title" id="heroTitle"></h1>
             <p class="hero-subtitle" id="heroSubtitle"></p>
             <p class="hero-bio" id="heroBio"></p>
 
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">
-                浏览项目
+                核心项目
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <polyline points="19 12 12 19 5 12"></polyline>
                 </svg>
               </a>
-              <a href="https://github.com/limerenc33" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroGithubBtn">
-                GitHub
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+              <a href="#publications" class="btn btn-secondary">
+                学术发表
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                联系我
               </a>
             </div>
           </div>
 
-          <div class="hero-avatar-wrap">
-            <div class="avatar-frame">
-              <img
-                id="heroAvatar"
-                src="https://avatars.githubusercontent.com/u/57346508?v=4"
-                alt="zp wang 头像"
-                width="136"
-                height="136"
-                loading="eager"
-              />
-              <span class="avatar-fallback" id="avatarFallback" aria-hidden="true">ZW</span>
-            </div>
-          </div>
+          <!-- Editorial Key Metrics Summary Card -->
+          <aside class="hero-stats-card" id="heroStats" aria-label="核心履历概览"></aside>
         </div>
 
         <!-- Editorial About Highlights -->
@@ -166,8 +150,8 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">01 / PROJECTS</span>
-            <h2 class="section-title">精选项目</h2>
+            <span class="section-index">01 / SELECTED PROJECTS</span>
+            <h2 class="section-title">核心项目经历</h2>
           </div>
           <div class="filter-bar" id="projectFilters" role="tablist" aria-label="项目分类筛选"></div>
         </div>
@@ -176,39 +160,47 @@
       </div>
     </section>
 
-    <!-- Skills & Experience Section -->
+    <!-- Experience & Skills Section -->
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">02 / SKILLS &amp; JOURNEY</span>
-            <h2 class="section-title">技能栈与经历</h2>
+            <span class="section-index">02 / BACKGROUND &amp; CAPABILITIES</span>
+            <h2 class="section-title">经历与技术方向</h2>
           </div>
         </div>
 
-        <!-- Skills Matrix -->
-        <div class="skills-block reveal" id="skillsContainer"></div>
-
-        <!-- Experience Timeline -->
+        <!-- Work & Education Timeline -->
         <div class="timeline-wrap reveal">
-          <h3 class="subsection-title">学习与实践时间线</h3>
+          <h3 class="subsection-title">工作与教育经历</h3>
           <div class="timeline" id="timelineContainer"></div>
+        </div>
+
+        <!-- Skills Matrix -->
+        <div class="skills-wrap reveal">
+          <h3 class="subsection-title">核心技术与研究栈</h3>
+          <div class="skills-block" id="skillsContainer"></div>
         </div>
       </div>
     </section>
 
-    <!-- Writing / Blog Section -->
-    <section class="section" id="writing">
+    <!-- Publications & Honors Section -->
+    <section class="section" id="publications">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-index">03 / WRITING</span>
-            <h2 class="section-title">文章与随笔</h2>
+            <span class="section-index">03 / PUBLICATIONS &amp; HONORS</span>
+            <h2 class="section-title">学术成果与荣誉</h2>
           </div>
-          <p class="section-caption">记录工程实践、工具设计与技术思考</p>
+          <p class="section-caption">点击论文条目可展开摘要与方法要点</p>
         </div>
 
-        <div class="articles-list reveal" id="articlesList"></div>
+        <div class="articles-list reveal" id="publicationsList"></div>
+
+        <div class="honors-wrap reveal">
+          <h3 class="subsection-title">获奖与综合荣誉</h3>
+          <div class="honors-grid" id="honorsGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -238,18 +230,16 @@
     </div>
   </footer>
 
-  <!-- Article Reader Modal -->
-  <div class="modal-backdrop" id="articleModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- Detail Reader Modal (for Projects & Publications) -->
+  <div class="modal-backdrop" id="detailModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel" role="document">
       <div class="modal-header">
         <div class="modal-meta">
-          <span class="mono" id="modalDate"></span>
+          <span class="mono" id="modalMetaLeft"></span>
           <span class="meta-sep">·</span>
-          <span id="modalReadTime"></span>
-          <span class="meta-sep">·</span>
-          <span class="modal-tag" id="modalTag"></span>
+          <span class="modal-tag" id="modalMetaTag"></span>
         </div>
-        <button type="button" class="icon-btn modal-close" id="modalCloseBtn" aria-label="关闭文章阅读窗口">
+        <button type="button" class="icon-btn modal-close" id="modalCloseBtn" aria-label="关闭详情窗口">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -258,6 +248,7 @@
       </div>
       <article class="modal-body">
         <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-metrics" id="modalMetrics"></div>
         <div class="modal-content" id="modalContent"></div>
       </article>
     </div>
